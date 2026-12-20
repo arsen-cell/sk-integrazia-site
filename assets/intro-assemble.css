@@ -1,0 +1,28 @@
+/* Intro: logo assembles from pieces, then a light shimmer. Intro only (index pages). */
+.logo-intro .pc{transform-box:fill-box;-webkit-transform-box:fill-box;transform-origin:50% 50%}
+html.li-on .logo-intro .pc{animation:pcIn .46s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--d,0s)}
+html.li-on .logo-intro .pc-hex{animation-name:pcHex;animation-duration:.38s}
+@keyframes pcIn{0%{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(.94)}45%{opacity:.85}100%{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes pcHex{0%{opacity:0;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+/* exit: smooth fade only, no blur left behind */
+@keyframes liup{to{transform:scale(1.02) translateY(-4px)}}
+html.li-done .li-in{filter:none!important}
+/* fallback: never keep the intro over the page if the script fails to finish it */
+@keyframes liSafeHide{to{opacity:0;visibility:hidden}}
+html.li-on:not(.li-done) .logo-intro{animation:liSafeHide .4s linear 4s forwards}
+html.li-on:not(.li-gone){animation:liUnlock .01s linear 4.4s forwards}
+@keyframes liUnlock{to{overflow:visible}}
+@media (prefers-reduced-motion:reduce){
+html.li-on .logo-intro .pc,html.li-on .logo-intro .pc-hex{animation:none!important;opacity:1!important;transform:none!important}
+html.li-on .logo-intro .li-in{animation:liSoftIn .6s ease-out both}
+html.li-done .li-in{animation:none!important;transform:none!important}
+html.li-on .logo-intro,html.li-on.li-done .logo-intro{animation:liRm 2.4s linear both!important}
+html.li-on.li-gone .logo-intro{display:none!important}
+@keyframes liRm{0%{opacity:0;visibility:visible}14%{opacity:1}78%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.logo-intro .glint{animation:none!important;opacity:0!important}
+}
+@keyframes liSoftIn{0%{opacity:0}100%{opacity:1}}
+/* mobile: intro logo larger (86vw -> ~92vw keeps >=4% side margins) */
+@media (max-width:480px){
+html.li-on .logo-intro .li-in{width:92vw}
+}
